@@ -1,7 +1,7 @@
 // src/listeners/payment.listener.ts
 import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
-import { PaymentClient } from 'src/clients/payment.client';
+import { PaymentClient } from 'src/Clients/PaymentClient';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { retry, handleAll, ExponentialBackoff } from 'cockatiel';
 import { InventoryReservedEvent, PaymentCompletedEvent, PaymentFailedEvent } from 'src/Dtos/events';

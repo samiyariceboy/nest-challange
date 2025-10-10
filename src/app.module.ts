@@ -10,7 +10,7 @@ import { OrderController } from './controllers/order.controller';
 import { OrderService } from './services/order.service';
 import { InventoryClient } from './Clients/InventoryClient';
 import { InventoryListener } from './services/order.consumer.service';
-import { PaymentClient } from './Clients/Payment.Client';
+import { PaymentClient } from './Clients/PaymentClient';
 import { PaymentListener } from './services/payment.consumer.service';
 import { SagaOrchestrator } from './services/order.saga.Orchestrator.service';
 import { orderPublisherService } from './services/order.publisher.service';
@@ -20,10 +20,13 @@ import { Order } from './Domain/Entities/order.entity';
 import { PaymentTransaction } from './Domain/Entities/paymentTransaction.entity';
 import { InventoryReservation } from './Domain/Entities/inventoryReservation.entity';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { PaymentModule } from './Modules/payment.module';
+import { InventoryService } from './services/inventory.service';
 
 @Module({
   imports: [
     EventBusModule,
+    PaymentModule,
     EventEmitterModule.forRoot(),
     
     TypeOrmModule.forRoot({
@@ -51,7 +54,6 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
        OrderController
     ],
   providers: [
-    PaymentClient,
 
     OrderService,
     orderPublisherService,
@@ -60,10 +62,8 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
     AppService,
     SmsService,
     InventoryClient,
+    InventoryService,
     InventoryListener,
-
-    PaymentService,
-    PaymentListener,
     OrderSaga
   ],
 })
