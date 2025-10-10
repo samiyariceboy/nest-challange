@@ -6,8 +6,8 @@ import { InventoryReservation } from 'src/Domain/Entities/inventoryReservation.e
 import { Order } from 'src/Domain/Entities/order.entity';
 import { PaymentTransaction } from 'src/Domain/Entities/paymentTransaction.entity';
 import { SmsLog } from 'src/Domain/Entities/sms-logs.entity';
-import { PaymentListener } from 'src/services/payment.consumer.service';
-import { PaymentService } from 'src/services/payment.service';
+import { PaymentListener } from 'src/services/ConsumerServices/payment.consumer.service';
+import { PaymentService } from 'src/services/DomainServices/payment.service';
 
 @Module({
   imports: [

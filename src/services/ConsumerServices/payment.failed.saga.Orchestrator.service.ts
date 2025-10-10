@@ -8,7 +8,7 @@ import redisClient, { redlock } from 'src/Providers/Redlock';
 
 @Injectable()
 export class SagaOrchestrator {
-  constructor(
+  public constructor(
     private readonly events: EventEmitter2,
     private readonly inventoryClient: InventoryClient,
   ) {}
@@ -34,7 +34,7 @@ export class SagaOrchestrator {
 
       console.log('[SagaOrchestrator] payment failed for order', orderId, 'reason:', reason);
 
-      // Lock for this reservationId
+      // Lock (with redlock) for this reservationId
       const lock = await redlock.acquire([lockKey], 5000); // TTL: 5s
 
       try {

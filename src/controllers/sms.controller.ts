@@ -3,7 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { SmsLog } from 'src/Domain/Entities/sms-logs.entity';
 import { SendSmsDto } from 'src/Dtos/sendsmsDto';
 import { Resilient } from 'src/Infrastructure/resilienceInterceptor';
-import { SmsService } from 'src/services/sms.service';
+import { SmsService } from 'src/services/ApplicationServices/sms.service';
 
 @ApiTags('sms')
 @Controller('sms')

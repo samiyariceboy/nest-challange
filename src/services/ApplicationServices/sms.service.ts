@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { SmsLog } from '../Domain/Entities/sms-logs.entity';
+import { SmsLog } from 'src/Domain/Entities/sms-logs.entity';
 
 @Injectable()
 export class SmsService {

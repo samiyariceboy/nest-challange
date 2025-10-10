@@ -1,5 +1,5 @@
 import { Controller, Get, Redirect, Res } from '@nestjs/common';
-import { AppService } from '../services/app.service';
+import { AppService } from '../services/ApplicationServices/app.service';
 import { ApiTags } from '@nestjs/swagger';
 
 @Controller()

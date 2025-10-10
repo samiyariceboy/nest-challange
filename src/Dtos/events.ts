@@ -49,3 +49,10 @@ export class OrderCancelledEvent {
         public readonly reason?: string
     ) {}
 }
+
+export class OrderConfirmedEvent {
+      public constructor(
+        public readonly orderId: string,
+        public readonly reason?: string
+    ) {}
+}

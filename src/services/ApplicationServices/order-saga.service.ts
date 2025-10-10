@@ -1,11 +1,12 @@
 import { Injectable } from "@nestjs/common";
-import { OrderService } from "./order.service";
-import { InventoryService } from "./inventory.service";
-import { PaymentService } from "./payment.service";
+import { OrderService } from "../DomainServices/order.service";
+import { InventoryService } from "../DomainServices/inventory.service";
+import { PaymentService } from "../DomainServices/payment.service";
 import { Order } from "src/Domain/Entities/order.entity";
 import { InventoryReservation } from "src/Domain/Entities/inventoryReservation.entity";
 import { PaymentTransaction } from "src/Domain/Entities/paymentTransaction.entity";
 import { status } from "src/Domain/Enums/status";
+import { CreateOrderDto } from "src/Dtos/createOrderDto";
 
 @Injectable()
 export class OrderSaga {
@@ -16,22 +17,22 @@ export class OrderSaga {
   ) {}
 
   // Orchestrator service!
-  public async execute(productId: string, quantity: number, amount: number): Promise<void> {
+  public async execute(req: CreateOrderDto): Promise<void> {
     let order: Order = null;
     let reservation: InventoryReservation = null;
     let payment: PaymentTransaction = null;
 
     try {
       // Step 1: Create Order
-      order = await this.orderService.createOrder(productId, quantity);
+      order = await this.orderService.createOrder(req.productId, req.quantity);
       console.log(`Order created: ${order.getId()}`);
 
       // Step 2: Reserve Inventory
-      reservation = await this.inventoryService.reserve(productId, quantity);
+      reservation = await this.inventoryService.reserve(req.productId, req.quantity);
       console.log(`Inventory reserved: ${reservation.getId()}`);
 
       // Step 3: Process Payment
-      payment = await this.paymentService.processPayment(order.getId(), amount);
+      payment = await this.paymentService.processPayment(order.getId(), req.amount);
 
       if (payment.getStatus() === status.SUCCESS) {
         order = await this.orderService.completeOrder(order);

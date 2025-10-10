@@ -17,4 +17,10 @@ export class InventoryClient {
     // Is Ok!
     return;
   }
+
+   public async confirm(reservationId: string): Promise<void> {
+    await new Promise((r) => setTimeout(r, 150));
+    // Is Ok!
+    return;
+  }
 }

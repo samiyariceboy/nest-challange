@@ -9,10 +9,11 @@ import { InventoryReservationFailedEvent, InventoryReservedEvent, OrderCreatedEv
 
 @Injectable()
 export class InventoryListener {
-  constructor(private readonly inventory: InventoryClient, private readonly events: EventEmitter2) {}
+  public constructor(private readonly inventory: InventoryClient, private readonly events: EventEmitter2) {}
 
   @OnEvent('order.created')
-  public async handleOrderCreated(event: OrderCreatedEvent) {
+  public async handleOrderCreated(event: OrderCreatedEvent) 
+  {
     console.log('[InventoryListener] Received order.created', event.orderId);
 
     const policy = retry(handleAll, {
