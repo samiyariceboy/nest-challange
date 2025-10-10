@@ -13,12 +13,12 @@ export class OrderController {
             ) {}
 
   @Post("create")
-  async createOrder(@Body() body: CreateOrderDto): Promise<string> {
+  public async createOrder(@Body() body: CreateOrderDto): Promise<string> {
     await this.saga.execute(body.productId, body.quantity, body.amount);
     return "Order flow executed (check logs for saga result)";
   }
 
-   @Post("createTriggerBase")
+  @Post("createTriggerBase")
   public async create(@Body() body: CreateTriggerBaseOrderDto) {
     return this.oederService.createOrder(body.userId, body.items, body.total);
   }

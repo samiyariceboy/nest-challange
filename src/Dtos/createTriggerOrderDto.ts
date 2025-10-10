@@ -3,7 +3,7 @@ import { IsArray, IsNumber, IsString, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 
 class OrderItemDto {
-  @ApiProperty({ example: 'prod-456', description: 'Product identifier' })
+  @ApiProperty({ example: '550e8400-e29b-41d4-a716-446655440000', description: 'Product identifier' })
   @IsString()
   productId: string;
 
@@ -13,7 +13,7 @@ class OrderItemDto {
 }
 
 export class CreateTriggerBaseOrderDto {
-  @ApiProperty({ example: 'user-789', description: 'User ID creating the order' })
+  @ApiProperty({ example: '550e8400-e29b-41d4-a716-446655440000', description: 'User ID creating the order' })
   @IsString()
   userId: string;
 
